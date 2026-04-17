@@ -1,0 +1,28 @@
+{
+  "name": "@tradeinflation/app",
+  "version": "0.1.0",
+  "description": "tradeinflation retail hedging product: composes oracle + hip3-market and adds the recommendation layer.",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check:tests": "tsc -p tsconfig.test.json --noEmit",
+    "start": "node dist/main.js",
+    "start:dev": "ts-node -r tsconfig-paths/register src/main.ts",
+    "seed": "ts-node -r tsconfig-paths/register scripts/seed-basket.ts",
+    "ingest": "ts-node -r tsconfig-paths/register scripts/ingest-once.ts"
+  },
+  "dependencies": {
+    "@tradeinflation/oracle": "*",
+    "@tradeinflation/hip3-market": "*",
+    "@nestjs/common": "^11.1.18",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.1.18",
+    "@nestjs/platform-express": "^11.1.18",
+    "@nestjs/schedule": "^6.1.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  }
+}

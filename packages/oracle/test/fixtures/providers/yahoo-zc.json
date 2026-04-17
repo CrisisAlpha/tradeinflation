@@ -1,0 +1,14 @@
+{
+  "quoteResponse": {
+    "result": [
+      {
+        "symbol": "ZC=F",
+        "regularMarketPrice": 438.75,
+        "regularMarketTime": 1713369600,
+        "currency": "USD",
+        "exchange": "CBT"
+      }
+    ],
+    "error": null
+  }
+}

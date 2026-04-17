@@ -1,33 +1,27 @@
 {
   "name": "tradeinflation",
   "version": "1.0.0",
-  "description": "Oracle-first basket and commodity orchestration layer for tradeinflation",
-  "main": "dist/main.js",
+  "description": "Oracle-first basket and commodity orchestration layer for tradeinflation (monorepo root)",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "start": "node dist/main.js",
-    "start:dev": "ts-node -r tsconfig-paths/register src/main.ts",
-    "check": "tsc --noEmit -p tsconfig.json",
-    "test": "tsx --test test/**/*.test.ts"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "@nestjs/common": "^11.1.18",
-    "@nestjs/core": "^11.1.18",
-    "@nestjs/platform-express": "^11.1.18",
-    "class-transformer": "^0.5.1",
-    "class-validator": "^0.15.1",
-    "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "build": "tsc -b",
+    "check": "node scripts/check-chain-guard.mjs && tsc -b && npm run check:tests",
+    "check:tests": "npm run check:tests --workspaces --if-present",
+    "chain-guard": "node scripts/check-chain-guard.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "dev": "npm run start:dev -w @tradeinflation/app",
+    "start:dev": "npm run start:dev -w @tradeinflation/app",
+    "start": "npm run start -w @tradeinflation/app",
+    "ingest": "npm run ingest -w @tradeinflation/app",
+    "seed": "npm run seed -w @tradeinflation/app"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
-    "tsx": "^4.20.6",
     "typescript": "^6.0.2"
   }
 }

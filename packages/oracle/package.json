@@ -1,0 +1,32 @@
+{
+  "name": "@tradeinflation/oracle",
+  "version": "0.1.0",
+  "description": "Chain-agnostic oracle substrate: basket registry, commodity providers, normalization and aggregation.",
+  "private": true,
+  "main": "./dist/nest.js",
+  "types": "./dist/nest.d.ts",
+  "exports": {
+    ".": { "types": "./dist/nest.d.ts", "default": "./dist/nest.js" },
+    "./nest": { "types": "./dist/nest.d.ts", "default": "./dist/nest.js" },
+    "./domain": { "types": "./dist/domain.d.ts", "default": "./dist/domain.js" },
+    "./ports": { "types": "./dist/ports.d.ts", "default": "./dist/ports.js" },
+    "./adapters": { "types": "./dist/adapters.d.ts", "default": "./dist/adapters.js" },
+    "./seed": { "types": "./dist/seed.d.ts", "default": "./dist/seed.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check:tests": "tsc -p tsconfig.test.json --noEmit"
+  },
+  "dependencies": {
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/config": "^4",
+    "@nestjs/core": "^11",
+    "@nestjs/schedule": "^6"
+  }
+}

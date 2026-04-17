@@ -1,0 +1,29 @@
+{
+  "name": "@tradeinflation/hip3-market",
+  "version": "0.1.0",
+  "description": "Hyperliquid HIP-3 builder-perp adapter layer. Vehicle in v1, standalone venue in v2.",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./nest": { "types": "./dist/hip3-market.module.d.ts", "default": "./dist/hip3-market.module.js" },
+    "./ports": { "types": "./dist/ports.d.ts", "default": "./dist/ports.js" },
+    "./adapters": { "types": "./dist/adapters.d.ts", "default": "./dist/adapters.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check:tests": "tsc -p tsconfig.test.json --noEmit",
+    "test:testnet": "node ../../scripts/run-tests.mjs --pattern \"test/testnet/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@tradeinflation/oracle": "*",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/config": "^4",
+    "@nestjs/core": "^11"
+  }
+}

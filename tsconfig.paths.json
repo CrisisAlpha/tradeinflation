@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "@tradeinflation/oracle": ["packages/oracle/src/nest.ts"],
+      "@tradeinflation/oracle/nest": ["packages/oracle/src/nest.ts"],
+      "@tradeinflation/oracle/domain": ["packages/oracle/src/domain.ts"],
+      "@tradeinflation/oracle/ports": ["packages/oracle/src/ports.ts"],
+      "@tradeinflation/oracle/adapters": ["packages/oracle/src/adapters.ts"],
+      "@tradeinflation/oracle/seed": ["packages/oracle/src/seed.ts"],
+      "@tradeinflation/hip3-market": ["packages/hip3-market/src/index.ts"],
+      "@tradeinflation/hip3-market/nest": ["packages/hip3-market/src/hip3-market.module.ts"],
+      "@tradeinflation/hip3-market/ports": ["packages/hip3-market/src/ports.ts"],
+      "@tradeinflation/hip3-market/adapters": ["packages/hip3-market/src/adapters.ts"]
+    }
+  }
+}

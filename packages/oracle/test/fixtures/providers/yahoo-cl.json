@@ -1,0 +1,14 @@
+{
+  "quoteResponse": {
+    "result": [
+      {
+        "symbol": "CL=F",
+        "regularMarketPrice": 82.45,
+        "regularMarketTime": 1713369600,
+        "currency": "USD",
+        "exchange": "NYM"
+      }
+    ],
+    "error": null
+  }
+}
